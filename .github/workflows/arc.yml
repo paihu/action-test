@@ -1,0 +1,32 @@
+name: arc-kind-test
+
+on:
+  workflow_dispatch:
+    inputs:
+      sleep_seconds:
+        description: "job が runner を占有する秒数"
+        default: "600"
+      jobs:
+        description: "並列 job 数"
+        default: "2"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: echo "matrix=$(seq -s, 1 ${{ inputs.jobs }} | sed 's/^/[/;s/$/]/')" >> "$GITHUB_OUTPUT"
+
+  sleep:
+    needs: prepare
+    runs-on: arc-kind-test
+    strategy:
+      matrix:
+        n: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - run: |
+          echo "runner=$RUNNER_NAME n=${{ matrix.n }}"
+          sleep ${{ inputs.sleep_seconds }}
+          echo done
