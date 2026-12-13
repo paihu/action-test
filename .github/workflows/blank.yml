@@ -36,6 +36,11 @@ jobs:
           "vm.dirty_ratio=50" \
           "vm.dirty_expire_centisecs=60000" \
           "vm.dirty_writeback_centisecs=60000"
+          sudo sysctl \
+          "vm.dirty_background_ratio" \
+          "vm.dirty_ratio" \
+          "vm.dirty_expire_centisecs" \
+          "vm.dirty_writeback_centisecs"
 
       # Runs a single command using the runners shell
       - name: Run a one-line script
