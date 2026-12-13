@@ -28,7 +28,7 @@ jobs:
       - run: |
           sudo sysctl \
           "vm.dirty_background_ratio" \
-          "vm.dirty_ratio=" \
+          "vm.dirty_ratio" \
           "vm.dirty_expire_centisecs" \
           "vm.dirty_writeback_centisecs"
           sudo sysctl -w \
