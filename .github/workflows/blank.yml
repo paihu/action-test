@@ -18,12 +18,29 @@ jobs:
   # This workflow contains a single job called "build"
   build:
     # The type of runner that the job will run on
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v4
+
+      - run: |
+          sudo sysctl \
+          "vm.dirty_background_ratio" \
+          "vm.dirty_ratio" \
+          "vm.dirty_expire_centisecs" \
+          "vm.dirty_writeback_centisecs"
+          sudo sysctl -w \
+          "vm.dirty_background_ratio=50" \
+          "vm.dirty_ratio=50" \
+          "vm.dirty_expire_centisecs=60000" \
+          "vm.dirty_writeback_centisecs=60000"
+          sudo sysctl \
+          "vm.dirty_background_ratio" \
+          "vm.dirty_ratio" \
+          "vm.dirty_expire_centisecs" \
+          "vm.dirty_writeback_centisecs"
 
       # Runs a single command using the runners shell
       - name: Run a one-line script
